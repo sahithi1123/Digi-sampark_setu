@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import emblem from "./ablem.jpeg";
+import { toast } from 'react-toastify';
 
 function StateDashBoard() {
   return (
@@ -48,22 +49,30 @@ function StateDashBoard() {
         <nav className="bg-blue-600 px-6 py-3 flex justify-between items-center">
           {/* Left Links */}
           <div className="flex space-x-6">
-            <Link to="/" className="text-white hover:text-gray-200 font-medium">Home</Link>
-            <Link to="/about" className="text-white hover:text-gray-200 font-medium">About</Link>
-            <Link to="/contact" className="text-white hover:text-gray-200 font-medium">Contact</Link>
-            <Link to="/report" className="text-white hover:text-gray-200 font-medium">Report</Link>
+            <Link to="/" className="text-white hover:text-gray-200 font-semibold">Home</Link>
+            <Link to="/about" className="text-white hover:text-gray-200 font-semibold">About</Link>
+            <Link to="/contact" className="text-white hover:text-gray-200 font-semibold">Contact</Link>
+            <Link to="/report" className="text-white hover:text-gray-200 font-semibold">Report</Link>
           </div>
   
           {/* Right Links */}
           <div className="flex space-x-6">
-            <Link to="/agencyreg" className="px-4 py-2 bg-white text-blue-900 font-medium rounded-full hover:bg-blue-50 transition-colors">            
+            <Link to="/agencyreg" className="px-4 py-2 bg-white text-blue-900 font-semibold rounded-full hover:bg-blue-50 transition-colors">            
               Add Agency</Link>
-            <Link to="/statepro"  className="px-4 py-2 bg-white text-blue-900 font-medium rounded-full hover:bg-blue-50 transition-colors">            
+            <Link to="/profile"  className="px-4 py-2 bg-white text-blue-900 font-semibold rounded-full hover:bg-blue-50 transition-colors">            
               Profile</Link>
             <Link
               to="/"
-              className="px-4 py-2 bg-white text-red-900 font-medium rounded-full hover:bg-red-50 transition-colors">
-              Logout
+              onClick={() => toast.success("Logged out successfully", {
+                style: {
+                  background: "linear-gradient(to right, #4FC3F8, #BBDEFB)",
+                  color: "white",
+                  fontWeight: "600"
+                }
+              })}
+              className="px-4 py-2 bg-white text-red-900 font-semibold rounded-full hover:bg-red-50 transition-colors"
+              >
+               Logout
             </Link>
           </div>
         </nav>
@@ -77,7 +86,7 @@ function StateDashBoard() {
   </Link>
 
   <Link
-    to="/agency"
+    to="/agencies"
     className="bg-blue-100 shadow-lg rounded-xl px-6 py-8 w-80 text-center hover:bg-blue-200 transition"
   >
     <h3 className="text-lg font-semibold text-blue-700">Agencies</h3>

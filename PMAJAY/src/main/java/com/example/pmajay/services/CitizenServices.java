@@ -44,14 +44,4 @@ public class CitizenServices {
         return "Registered Successfully";
     }
 
-    public String userLogin(Citizen citizens) {
-        Citizen existcitizen = cr.findByEmail(citizens.getEmail());
-        if (existcitizen != null && passwordEncoder.matches(citizens.getPassword(),existcitizen.getPassword())) {
-            session.setAttribute("loggedInCitizen", existcitizen.getId());
-            session.setAttribute("loggedInEmail", existcitizen.getEmail());
-            return "login successful";
-        }
-        return "Invalid email or password";
-    }
-
 }

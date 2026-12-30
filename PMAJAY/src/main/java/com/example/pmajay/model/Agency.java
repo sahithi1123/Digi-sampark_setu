@@ -45,7 +45,8 @@ public class Agency {
     @JsonIgnore
     private List<ReportSubmission> report;
 
-    @ManyToMany(mappedBy = "agencies")
+    @OneToMany(mappedBy = "agency")
+    @JsonIgnore
     private List<SchemeAllocation> allocations;
 
     @OneToOne

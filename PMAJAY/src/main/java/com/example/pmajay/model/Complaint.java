@@ -1,11 +1,8 @@
 package com.example.pmajay.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import java.time.LocalDateTime;
+
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -14,26 +11,79 @@ public class Complaint {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
+    @Column(nullable = false)
     private String subject;
+
+    @Column(nullable = false, length = 2000)
     private String description;
-    private String status; 
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ComplaintCategory category;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ComplaintStatus status = ComplaintStatus.PENDING;
+
+    @Column(nullable = false)
+    private String location;
+
+
+    // Optional supporting evidence
+
+    private String evidenceName;
+
+    @Column(length = 500)
+    private String evidencePath;
+
+
+    // Resolution information
+
+    @Column(length = 2000)
+    private String resolutionDetails;
+
+    @Column(length = 2000)
+    private String remarks;
+
+
+    // Complaint timeline
+
+    @Column(nullable = false)
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    private LocalDateTime assignedAt;
+
+    private LocalDateTime startedAt;
+
+    private LocalDateTime resolutionSubmittedAt;
+
+    private LocalDateTime resolvedAt;
+
+    private LocalDateTime rejectedAt;
+
+
+    // Relationships
 
     @ManyToOne
-    @JoinColumn(name="citizen_id",nullable = false)
+    @JoinColumn(name = "citizen_id", nullable = false)
     private Citizen citizen;
 
     @ManyToOne
-    @JoinColumn(name="state_id",nullable = false)
+    @JoinColumn(name = "state_id", nullable = false)
     private State state;
 
     @ManyToOne
-    @JoinColumn(name="agency_id",nullable = false)
+    @JoinColumn(name = "agency_id")
     private Agency agency;
 
     @ManyToOne
-    @JoinColumn(name="scheme_id",nullable = false)
+    @JoinColumn(name = "scheme_id", nullable = false)
     private Scheme scheme;
+
+    @ManyToOne
+    @JoinColumn(name = "allocation_id")
+    private SchemeAllocation allocation;
 
 }

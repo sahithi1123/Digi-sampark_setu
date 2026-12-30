@@ -1,8 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import emblem from "./ablem.jpeg";
+import { toast } from 'react-toastify';
 
 function CentralDashBoard() {
+
   return (
     <header className="w-full">
       {/* Top Nav */}
@@ -48,28 +50,36 @@ function CentralDashBoard() {
         <nav className="bg-blue-600 px-6 py-3 flex justify-between items-center">
           {/* Left Links */}
           <div className="flex space-x-6">
-            <Link to="/" className="text-white hover:text-gray-200 font-medium">Home</Link>
-            <Link to="/about" className="text-white hover:text-gray-200 font-medium">About</Link>
-            <Link to="/contact" className="text-white hover:text-gray-200 font-medium">Contact</Link>
-            <Link to="/report" className="text-white hover:text-gray-200 font-medium">Report</Link>
+            <Link to="/" className="text-white hover:text-gray-200 font-semibold">Home</Link>
+            <Link to="/about" className="text-white hover:text-gray-200 font-semibold">About</Link>
+            <Link to="/contact" className="text-white hover:text-gray-200 font-semibold">Contact</Link>
+            <Link to="/report" className="text-white hover:text-gray-200 font-semibold">Report</Link>
           </div>
   
           {/* Right Links */}
           <div className="flex space-x-4">
           <Link
             to="/statereg"
-            className="px-4 py-2 bg-white text-blue-900 font-medium rounded-full hover:bg-blue-50 transition-colors">            
+            className="px-4 py-2 bg-white text-blue-900 font-semibold rounded-full hover:bg-blue-50 transition-colors">            
             Add State/UT
           </Link>
           <Link
-            to="/centralpro"
-            className="px-4 py-2 bg-white text-blue-900 font-medium rounded-full hover:bg-blue-50 transition-colors">            
+            to="/profile"
+            className="px-4 py-2 bg-white text-blue-900 font-semibold rounded-full hover:bg-blue-50 transition-colors">            
             Profile
           </Link>
-          <Link
+         <Link
             to="/"
-            className="px-4 py-2 bg-white text-red-900 font-medium rounded-full hover:bg-red-50 transition-colors">
-            Logout
+            onClick={() => toast.success("Logged out successfully", {
+              style: {
+                background: "linear-gradient(to right, #4FC3F8, #BBDEFB)",
+                color: "white",
+                fontWeight: "600"
+              }
+            })}
+            className="px-4 py-2 bg-white text-red-900 font-semibold rounded-full hover:bg-red-50 transition-colors"
+            >
+             Logout
           </Link>
           </div>
 
@@ -82,28 +92,28 @@ function CentralDashBoard() {
   <div className="flex flex-col items-center gap-6 mt-8 px-6">
     <Link 
       to="/schemestate" 
-      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-medium text-blue-800"
+      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-semibold text-blue-900"
     >
       Schemes for States
     </Link>
 
     <Link 
       to="/schemeut" 
-      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-medium text-blue-800"
+      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-semibold text-blue-900"
     >
       Scheme for UT
     </Link>
 
     <Link 
       to="/loans" 
-      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-medium text-blue-700"
+      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-semibold text-blue-900"
     >
       Loans
     </Link>
 
     <Link 
       to="/statedetails" 
-      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-medium text-blue-700"
+      className="bg-blue-100 shadow-lg rounded-lg p-6 w-96 text-center hover:shadow-xl transition font-semibold text-blue-900"
     >
       State Details
     </Link>

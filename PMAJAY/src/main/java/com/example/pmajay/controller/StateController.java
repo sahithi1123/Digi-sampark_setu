@@ -1,15 +1,18 @@
 package com.example.pmajay.controller;
 
+import com.example.pmajay.dto.AgencyResponseDTO;
+import com.example.pmajay.dto.RegionDTO;
+import com.example.pmajay.model.Agency;
+import com.example.pmajay.model.RegionType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.example.pmajay.model.State;
 import com.example.pmajay.services.StateServices;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/state")
@@ -27,12 +30,19 @@ public class StateController {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(resp);
     }
 
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody State state){
-        String res=ss.loginState(state);
-        if(res.equals("Login Successfull")){
-            return ResponseEntity.ok(res);
-        }
-        return  ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid email or password");
+    @GetMapping("/agencies")
+    public ResponseEntity<List<AgencyResponseDTO>> agencies() {
+
+        return ResponseEntity.ok(ss.agencies());
+
     }
+
+    @GetMapping("/regions")
+    public ResponseEntity<List<RegionDTO>> getRegions(
+            @RequestParam("type") RegionType type) {
+
+        return ResponseEntity.ok(ss.getRegions(type));
+    }
+
+
 }

@@ -86,16 +86,16 @@ function MainDashboard() {
       <nav className="bg-blue-600 px-6 py-2 flex justify-between items-center">
         {/* Left Links */}
         <div className="flex space-x-6">
-          <Link to="/" className="text-white hover:text-gray-200 font-medium">
+          <Link to="/" className="text-white hover:text-gray-200 font-semibold">
             Home
           </Link>
-          <Link to="/about" className="text-white hover:text-gray-200 font-medium">
+          <Link to="/about" className="text-white hover:text-gray-200 font-semibold">
             About
           </Link>
-          <Link to="/contact" className="text-white hover:text-gray-200 font-medium">
+          <Link to="/contact" className="text-white hover:text-gray-200 font-semibold">
             Contact
           </Link>
-          <Link to="/report" className="text-white hover:text-gray-200 font-medium">
+          <Link to="/report" className="text-white hover:text-gray-200 font-semibold">
             Report
           </Link>
         </div>
@@ -104,13 +104,13 @@ function MainDashboard() {
         <div className="flex space-x-4">
           <Link
             to="/login"
-            className="px-4 py-2 bg-white text-blue-900 font-medium rounded-full hover:bg-blue-50 transition-colors"
+            className="px-4 py-2 bg-white text-blue-900 font-semibold rounded-full hover:bg-blue-50 transition-colors"
           >
             Login
           </Link>
           <Link
             to="/citizenRegister"
-            className="px-4 py-2 bg-white text-blue-900 font-medium rounded-full hover:bg-blue-50 transition-colors"
+            className="px-4 py-2 bg-white text-blue-900 font-semibold rounded-full hover:bg-blue-50 transition-colors"
           >
             Register
           </Link>

@@ -1,0 +1,3 @@
+import { useParams } from 'react-router-dom';
+import { Header, AllocationForm, Notice, useLoad } from './AllocationUI';
+export default function EditAllocation(){const {id}=useParams();const result=useLoad('/allocation/state');const allocation=result.data?.find(a=>String(a.id)===id);return <div className="space-y-6"><Header title="Edit Allocation" description="Update project details and increase allocated funds."/><Notice {...result}/>{allocation?['ASSIGNED','IN_PROGRESS'].includes(allocation.status)?<AllocationForm key={allocation.id} initial={allocation} editing/>:<p>This allocation cannot be edited.</p>:result.data&&<p>Allocation not found.</p>}</div>}

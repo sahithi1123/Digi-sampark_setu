@@ -46,15 +46,6 @@ public class CentralServices {
         cr.save(central);
         return "Registered Successfully";
     }
- 
-    // public String loginCentral(Central central) {
-    // Central existCentral=cr.findByEmail(central.getEmail());
-    // if(existCentral!=null && existCentral.getPassword().equals(central.getPassword())){
-    //     session.setAttribute("logInCId", existCentral.getId());
-    //     session.setAttribute("logInCUsername", existCentral.getEmail());
-    //     return "Login Successfull";
-    // }
-    // return "Invalid Id or password";
-    // }
+
 
 }

@@ -13,5 +13,6 @@ public interface CentralRepository extends JpaRepository<Central,Long>{
     Central findByEmail(String email);
 
     Optional<Central> findById(Integer id);
+    Optional<Central> findByUser_Id(Long userId);
 
 }

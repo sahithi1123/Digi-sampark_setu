@@ -42,7 +42,10 @@ public class Scheme {
     @OneToMany(mappedBy = "scheme", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Complaint> complaints;
- 
+
+    @OneToMany(mappedBy = "scheme")
+    @JsonIgnore
+    private List<SchemeAllocation> allocations;
 
 }
   

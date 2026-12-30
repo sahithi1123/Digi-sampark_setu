@@ -31,3 +31,18 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Uploaded supporting documents
+/uploads/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+application-local.properties
+application-secrets.properties
+
+# Logs
+logs/
+*.log

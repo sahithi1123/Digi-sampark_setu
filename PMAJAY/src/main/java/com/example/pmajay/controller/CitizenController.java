@@ -36,14 +36,4 @@ public class CitizenController {
         return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exists");
 
     }
-
-    @PostMapping("/login")
-    public ResponseEntity<?> l1(@RequestBody Citizen citizens) {
-        String res = cs.userLogin(citizens);
-        if (res.equals("login successful")) {
-            return ResponseEntity.ok(res);
-        }
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid email or password");
-    }
-
 }

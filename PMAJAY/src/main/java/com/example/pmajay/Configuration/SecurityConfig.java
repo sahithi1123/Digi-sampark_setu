@@ -27,9 +27,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/user/login","/api/state/register","/api/central/register"
-                ,"/api/agency/**", "/api/citizen/register","/api/scheme/**",
-                "/error").permitAll()
+                .requestMatchers("/api/user/**","/api/state/**","/api/central/**"
+                ,"/api/agency/**", "/api/citizen/register","/api/scheme/**","/api/allocation/**","/api/utilization/**","/api/progress/**",
+                        "/api/report/**","/api/loan/**","/api/complaint/**","/error").permitAll()
                 .anyRequest().authenticated())
             .httpBasic(Customizer.withDefaults());
 

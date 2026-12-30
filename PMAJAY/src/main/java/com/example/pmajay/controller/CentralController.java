@@ -34,12 +34,4 @@ public class CentralController {
         }
         return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exists");
     }
-    // @PostMapping("/login")
-    // public ResponseEntity<?> login(@RequestBody Central central){
-    // Central existCentral=cr.findByEmail(central.getEmail());
-    // if(existCentral!=null && existCentral.getPassword().equals(central.getPassword())){
-    //      return ResponseEntity.ok(central);
-    // }
-    //     return  ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid email or password");
-    // }
 }

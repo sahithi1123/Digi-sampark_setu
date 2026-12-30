@@ -14,6 +14,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import lombok.Data;
 
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
+
 @Entity
 @Data
 public class State {
@@ -48,4 +51,7 @@ public class State {
     @OneToOne
     @JoinColumn(name = "user_id")
     private User user;
+
+    @Enumerated(EnumType.STRING)
+    private RegionType regionType;
 }

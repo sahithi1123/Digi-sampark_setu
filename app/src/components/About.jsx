@@ -2,8 +2,7 @@ import React from "react";
 
 function About() {
   return (
-    <div className="flex flex-col items-center bg-gray-100 py-8 px-4 space-y-6">
-      
+    <div className="flex flex-col items-center bg-gradient-to-r from-blue-200 to-blue-100 py-8 px-4 space-y-6">      
       {/* About the Scheme */}
       <div className="bg-white shadow-lg rounded-lg p-6 max-w-4xl w-full">
         <h1 className="text-2xl font-bold mb-4">About the Scheme</h1>
