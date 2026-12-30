@@ -1,6 +1,5 @@
-
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -16,10 +15,153 @@ import {
     AlertCircle,
     Pencil,
     Trash2,
+    Sparkles,
     X
 } from "lucide-react";
 
 import { states, unionTerritories } from "../config/regions";
+
+// Generate and display insights for one scheme at a time.
+function SchemeAIInsights({ schemeId }) {
+    const [insights, setInsights] = useState("");
+    const [generating, setGenerating] = useState(false);
+    const [error, setError] = useState("");
+    const requestRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            requestRef.current?.abort();
+            requestRef.current = null;
+        };
+    }, []);
+
+    const generateInsights = async () => {
+        if (requestRef.current) return;
+
+        const controller = new AbortController();
+        requestRef.current = controller;
+        setGenerating(true);
+        setError("");
+        setInsights("");
+
+        try {
+            const res = await axios.post(
+                `http://localhost:8082/api/ai/insights/${schemeId}`,
+                null,
+                {
+                    withCredentials: true,
+                    signal: controller.signal
+                }
+            );
+
+            if (typeof res.data?.insights !== "string" ||
+                !res.data.insights.trim()) {
+                throw new Error("The AI returned an empty response.");
+            }
+
+            if (!controller.signal.aborted) {
+                setInsights(res.data.insights);
+            }
+        } catch (err) {
+            if (controller.signal.aborted || axios.isCancel(err)) return;
+
+            const status = err.response?.status;
+            const data = err.response?.data;
+            const fallback = status === 401
+                ? "Please log in again."
+                : status === 403
+                    ? "You do not have permission to view this scheme's insights."
+                    : status === 502
+                        ? "AI insights are temporarily unavailable. Please try again."
+                        : "Unable to generate AI insights. Please try again.";
+
+            const message = typeof data === "string" && data.trim()
+                ? data
+                : typeof data?.message === "string" && data.message.trim()
+                    ? data.message
+                    : !err.response && err.message === "The AI returned an empty response."
+                        ? err.message
+                        : fallback;
+
+            setError(message);
+        } finally {
+            if (requestRef.current === controller) {
+                requestRef.current = null;
+                setGenerating(false);
+            }
+        }
+    };
+
+    return (
+        <section className="mt-5 border-t border-gray-200 pt-4 space-y-3"
+                 aria-busy={generating}>
+            <div className="flex flex-wrap justify-end gap-2">
+                <button
+                    type="button"
+                    onClick={generateInsights}
+                    disabled={generating}
+                    className="inline-flex items-center gap-2 bg-purple-50
+                               text-purple-800 border border-purple-200
+                               px-4 py-2 rounded-lg font-medium
+                               hover:bg-purple-100 transition-all
+                               disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                    {generating ? (
+                        <>
+                            <LoaderCircle size={17} className="animate-spin" />
+                            Generating insights...
+                        </>
+                    ) : (
+                        <>
+                            <Sparkles size={17} />
+                            {insights ? "Regenerate AI Insights" : "Generate AI Insights"}
+                        </>
+                    )}
+                </button>
+            </div>
+
+            {error && (
+                <div role="alert"
+                     className="rounded-lg border border-red-200 bg-red-50
+                                p-3 text-sm text-red-700">
+                    {error}
+                </div>
+            )}
+
+            <div aria-live="polite">
+                {insights && (
+                    <div className="bg-purple-50/60 border border-purple-200
+                                    rounded-xl p-4 space-y-3">
+                        <div className="flex items-center justify-between gap-3">
+                            <h4 className="flex items-center gap-2 font-semibold text-purple-900">
+                                <Sparkles size={18} />
+                                AI Budget Insights
+                            </h4>
+                            <button
+                                type="button"
+                                onClick={() => setInsights("")}
+                                aria-label="Close AI insights"
+                                className="text-gray-500 hover:text-gray-800"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
+
+                        <p className="text-sm leading-relaxed text-gray-700
+                                      whitespace-pre-wrap break-words">
+                            {insights}
+                        </p>
+
+                        <p className="text-xs text-purple-700">
+                            AI-generated analysis. Verify against official scheme
+                            records before making decisions.
+                        </p>
+                    </div>
+                )}
+            </div>
+        </section>
+    );
+}
 
 function Schemes() {
 
@@ -970,6 +1112,11 @@ function Schemes() {
 
                                     </div>
                                     
+                                    {/* AI Budget Insights - Central and State only */}
+                                    {(role === "CENTRAL" || role === "STATE") && (
+                                        <SchemeAIInsights schemeId={scheme.id} />
+                                    )}
+
                                     {role === "STATE" && (scheme.status || "").toUpperCase() === "ACTIVE" && (
                                         <div className="flex justify-end border-t border-gray-200 mt-5 pt-4">
                                             <button onClick={() => nav("/allocatescheme", { state: { schemeId: scheme.id } })}

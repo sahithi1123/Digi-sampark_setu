@@ -29,7 +29,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/user/**","/api/state/**","/api/central/**"
                 ,"/api/agency/**", "/api/citizen/register","/api/scheme/**","/api/allocation/**","/api/utilization/**","/api/progress/**",
-                        "/api/report/**","/api/loan/**","/api/complaint/**","/error").permitAll()
+                        "/api/report/**","/api/loan/**","/api/complaint/**","/api/ai/**","/error").permitAll()
                 .anyRequest().authenticated())
             .httpBasic(Customizer.withDefaults());
 
